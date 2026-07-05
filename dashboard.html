@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Demo — Arbitra</title>
+  <meta name="description" content="Simulated monitoring dashboard for the Arbitra crypto arbitrage system — live price matrix, detected opportunities, executed trades and system health." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html" aria-label="Arbitra home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </span>
+        <span class="brand__name">Arbitra<i>.</i></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="navLinks">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#architecture">Architecture</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a class="btn btn--ghost btn--small" href="index.html">← Back to Site</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="dash">
+    <div class="container">
+
+      <div class="demo-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span><strong>Simulated demo.</strong> All prices, opportunities and trades on this page are randomly
+        generated in your browser to illustrate the monitoring dashboard concept. No real market data,
+        exchanges or funds are involved.</span>
+      </div>
+
+      <div class="dash__header">
+        <h1>Monitoring Dashboard</h1>
+        <span class="live"><span class="pulse-dot" aria-hidden="true"></span> Simulation running · <span id="clock">--:--:--</span></span>
+      </div>
+
+      <!-- ============ STAT TILES ============ -->
+      <div class="dash__tiles">
+        <div class="tile tile--hero">
+          <span class="tile__label">Net simulated profit (session)</span>
+          <span class="tile__value" id="tileProfit">$0.00</span>
+          <span class="tile__delta up" id="tileProfitDelta">+0.00% <span class="vs">vs session start</span></span>
+        </div>
+        <div class="tile">
+          <span class="tile__label">Opportunities detected</span>
+          <span class="tile__value" id="tileOpps">0</span>
+          <span class="tile__delta"><span class="vs">this session</span></span>
+        </div>
+        <div class="tile">
+          <span class="tile__label">Trades executed</span>
+          <span class="tile__value" id="tileTrades">0</span>
+          <span class="tile__delta"><span class="vs">this session</span></span>
+        </div>
+        <div class="tile">
+          <span class="tile__label">Win rate</span>
+          <span class="tile__value" id="tileWinRate">—</span>
+          <span class="tile__delta"><span class="vs">executed trades</span></span>
+        </div>
+        <div class="tile">
+          <span class="tile__label">Avg net spread</span>
+          <span class="tile__value" id="tileSpread">—</span>
+          <span class="tile__delta"><span class="vs">after all fees</span></span>
+        </div>
+      </div>
+
+      <!-- ============ CHART + HEALTH ============ -->
+      <div class="dash__row">
+        <section class="dcard" aria-label="Cumulative simulated profit chart">
+          <div class="dcard__head">
+            <h2>Cumulative simulated profit</h2>
+            <span class="sub">USD · updates live · hover for values</span>
+          </div>
+          <div class="dcard__body">
+            <div class="chart-wrap" id="chartWrap">
+              <svg id="profitChart" viewBox="0 0 720 300" role="img" aria-label="Line chart of cumulative simulated profit over the session"></svg>
+              <div class="chart-tooltip" id="chartTooltip"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dcard" aria-label="System health">
+          <div class="dcard__head">
+            <h2>System health</h2>
+            <span class="sub">venue connections</span>
+          </div>
+          <div class="dcard__body">
+            <ul class="health-list" id="healthList"><!-- populated --></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ PRICE MATRIX + OPPORTUNITIES ============ -->
+      <div class="dash__row dash__row--tables">
+        <section class="dcard" aria-label="Live price matrix">
+          <div class="dcard__head">
+            <h2>Live price matrix</h2>
+            <span class="sub">USDT pairs across venues (simulated)</span>
+          </div>
+          <div class="dcard__body">
+            <div class="dtable-scroll">
+              <table class="dtable" id="priceMatrix"><!-- populated --></table>
+            </div>
+            <div class="matrix-legend" aria-hidden="false">
+              <span class="key"><span class="swatch swatch--buy"></span> Lowest ask (best buy)</span>
+              <span class="key"><span class="swatch swatch--sell"></span> Highest bid (best sell)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dcard" aria-label="Detected opportunities">
+          <div class="dcard__head">
+            <h2>Detected opportunities</h2>
+            <span class="sub">net of fees, gas &amp; slippage</span>
+          </div>
+          <div class="dcard__body">
+            <ul class="opps-list" id="oppsList"><!-- populated --></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ TRADES ============ -->
+      <div class="dash__row dash__row--full">
+        <section class="dcard" aria-label="Recent executed trades">
+          <div class="dcard__head">
+            <h2>Recent trades</h2>
+            <span class="sub">most recent first</span>
+          </div>
+          <div class="dcard__body">
+            <div class="dtable-scroll">
+              <table class="dtable">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Pair</th>
+                    <th>Route</th>
+                    <th>Model</th>
+                    <th class="num">Size (USD)</th>
+                    <th class="num">Gross spread</th>
+                    <th class="num">Fees</th>
+                    <th class="num">Net P&amp;L</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tradesBody"><!-- populated --></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer footer--flush">
+    <div class="container">
+      <div class="footer__note">
+        <span>© 2026 Arbitra — Concept project. Simulated data only. Not investment advice.</span>
+        <span><a href="index.html">Back to project site</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbitra — Secure, Automated & Decentralized Crypto Arbitrage System</title>
+  <meta name="description" content="A high-speed, secure, automated and decentralized crypto arbitrage system: millisecond opportunity detection, automated execution, strong risk control and audited smart contracts." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="Arbitra home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </span>
+        <span class="brand__name">Arbitra<i>.</i></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#models">Models</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a class="btn btn--primary btn--small" href="dashboard.html">Live Demo</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div>
+        <p class="hero__eyebrow reveal"><span class="pulse-dot" aria-hidden="true"></span> Secure &nbsp;·&nbsp; Automated &nbsp;·&nbsp; Decentralized</p>
+        <h1 class="hero__title reveal" style="--reveal-delay: 90ms">
+          The same asset.<br />Two prices.<br /><em>One disciplined system.</em>
+        </h1>
+        <p class="hero__sub reveal" style="--reveal-delay: 180ms">
+          Arbitra monitors centralized and decentralized exchanges in real time, detects profitable
+          price differences within milliseconds, validates every cost and risk — and executes only
+          when the net profit clears the threshold.
+        </p>
+        <div class="hero__actions reveal" style="--reveal-delay: 270ms">
+          <a class="btn btn--primary" href="dashboard.html">
+            View the Live Demo
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#about">Explore the System</a>
+        </div>
+        <p class="hero__models reveal" style="--reveal-delay: 360ms">
+          <span>CEX Arbitrage</span><span>DEX Arbitrage</span><span>Triangular</span><span>Hybrid</span><span>Smart Contract</span>
+        </p>
+      </div>
+
+      <div class="hero__visual reveal" style="--reveal-delay: 240ms" aria-hidden="true">
+        <div class="spread-card">
+          <div class="spread-card__head">
+            <span class="spread-card__title">Detected Opportunity</span>
+            <span class="spread-card__tag">Net +0.214%</span>
+          </div>
+          <div class="spread-card__pair">BTC / USDT</div>
+          <div class="spread-card__legs">
+            <div class="spread-card__leg">
+              <span class="venue">Exchange A</span>
+              <span class="side buy">Buy</span>
+              <span class="price">$67,412.50</span>
+            </div>
+            <div class="spread-card__arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
+            </div>
+            <div class="spread-card__leg spread-card__leg--right">
+              <span class="venue">Exchange B</span>
+              <span class="side sell">Sell</span>
+              <span class="price">$67,619.80</span>
+            </div>
+          </div>
+          <div class="spread-card__foot">
+            <span>After fees, gas &amp; slippage</span>
+            <span class="spread-card__net">+$144.26</span>
+          </div>
+        </div>
+        <span class="spread-chip spread-chip--1">Detection latency <strong>3 ms</strong></span>
+        <span class="spread-chip spread-chip--2">Risk checks <strong>12 / 12 passed</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-label="Simulated market prices">
+    <div class="ticker__track" id="tickerTrack"><!-- populated by js/main.js --></div>
+  </div>
+
+  <!-- ============ STATS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat__value"><span data-countup="1" data-decimals="0">0</span><span class="unit">ms</span></div>
+          <div class="stat__label">Millisecond-level market data updates</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">&lt;<span data-countup="1" data-decimals="0">0</span><span class="unit">sec</span></div>
+          <div class="stat__label">Signal generation after price movement</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value"><span data-countup="99.5" data-decimals="1">0</span><span class="unit">%</span></div>
+          <div class="stat__label">Minimum target uptime in production</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value"><span data-countup="5" data-decimals="0">0</span></div>
+          <div class="stat__label">Arbitrage models on one platform</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section--card" id="about">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow"><span class="num">01</span> Why Arbitra</p>
+        <h2 class="section__title">Price differences are everywhere. Capturing them by hand is <em>impossible.</em></h2>
+        <p class="section__lede">
+          The same digital asset trades at different prices across exchanges — driven by liquidity,
+          demand, fees, regional access and execution speed.
+        </p>
+      </div>
+      <div class="split">
+        <div class="panel reveal">
+          <p class="panel__kicker">The Opportunity</p>
+          <h3>Short-lived windows, recurring daily</h3>
+          <p>
+            Arbitrage opportunities arise when an asset can be bought on one market at a lower price
+            and sold on another at a higher price. These windows are real and recurring — but they
+            usually disappear within seconds or milliseconds.
+          </p>
+          <p>
+            A properly designed automated system can monitor multiple exchanges, detect profitable
+            differences, calculate all costs, manage risk and execute before the window closes.
+          </p>
+        </div>
+        <div class="panel panel--gold reveal" style="--reveal-delay: 120ms">
+          <p class="panel__kicker">The Problem</p>
+          <h3>Manual trading cannot keep up</h3>
+          <p>
+            High market speed, exchange latency, network congestion, transaction fees, slippage and
+            liquidity limits make manual arbitrage inefficient and risky — delayed execution, missed
+            opportunities, poor risk control, human error and possible loss of funds.
+          </p>
+          <p>
+            What's needed is a <strong>secure, automated and decentralized system</strong> that scans
+            multiple markets in real time and executes with minimal human intervention.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODELS ============ -->
+  <section class="section" id="models">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow"><span class="num">02</span> Arbitrage Models</p>
+        <h2 class="section__title">Five strategies. <em>One platform.</em></h2>
+        <p class="section__lede">
+          Trades execute only when the expected net profit — after every fee — exceeds the required threshold.
+        </p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card reveal">
+          <div class="card__index">i.</div>
+          <h3>Centralized Exchange Arbitrage</h3>
+          <p>Buy an asset on one centralized exchange and sell it on another, exploiting price gaps between major venues with very low latency.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 80ms">
+          <div class="card__index">ii.</div>
+          <h3>Decentralized Exchange Arbitrage</h3>
+          <p>Trade between decentralized exchanges and liquidity pools, capturing on-chain price differences with transparent settlement.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 160ms">
+          <div class="card__index">iii.</div>
+          <h3>Triangular Arbitrage</h3>
+          <p>Exploit price differences among three trading pairs within the same exchange or across connected markets — no cross-exchange transfers required.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 240ms">
+          <div class="card__index">iv.</div>
+          <h3>Hybrid Arbitrage</h3>
+          <p>Combine centralized-exchange speed with decentralized opportunities where legally and technically appropriate.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 320ms">
+          <div class="card__index">v.</div>
+          <h3>Smart Contract Arbitrage</h3>
+          <p>Audited smart contracts execute decentralized opportunities automatically, with slippage limits, deadlines and emergency pause built in.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section--deep" id="how">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow"><span class="num">03</span> How It Works</p>
+        <h2 class="section__title">From price movement to <em>settled trade</em></h2>
+      </div>
+      <div class="pipeline">
+        <div class="pipeline__step reveal">
+          <h3>Monitor</h3>
+          <p>Exchange APIs, WebSocket feeds and DEX data sources stream live prices, order-book depth, liquidity and fee data — continuously, at millisecond level where infrastructure allows.</p>
+        </div>
+        <div class="pipeline__step reveal" style="--reveal-delay: 90ms">
+          <h3>Detect</h3>
+          <p>The arbitrage engine compares prices across venues and pairs in real time, calculating gross spread, trading fees, withdrawal fees, gas, slippage and liquidity depth.</p>
+        </div>
+        <div class="pipeline__step reveal" style="--reveal-delay: 180ms">
+          <h3>Validate</h3>
+          <p>The risk module checks exposure, capital allocation, liquidity requirements, trade size and daily loss limits. Trades below the net-profit threshold never reach execution.</p>
+        </div>
+        <div class="pipeline__step reveal" style="--reveal-delay: 270ms">
+          <h3>Execute</h3>
+          <p>Orders route automatically — market, limit, smart order routing and partial-fill management — through exchange APIs or audited smart contracts, with cancel-and-adjust on market change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow"><span class="num">04</span> Key System Features</p>
+        <h2 class="section__title">Everything the platform <em>ships with</em></h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card reveal">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+          </div>
+          <h3>Real-Time Market Data Engine</h3>
+          <p>Live prices, order-book depth, liquidity and fee data from exchange APIs, WebSocket feeds and DEX sources — updating continuously with millisecond-level detection.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 60ms">
+          <div class="card__icon card__icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          </div>
+          <h3>Arbitrage Detection Engine</h3>
+          <p>Compares prices across exchanges in real time and computes gross spread, all fees, slippage and expected net profit. Only threshold-clearing trades move forward.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 120ms">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Automated Trade Execution</h3>
+          <p>Automatic buy/sell placement under approved rules: market and limit orders, smart order routing, partial-execution management, cancel-or-adjust when conditions shift.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 180ms">
+          <div class="card__icon card__icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+          </div>
+          <h3>Smart Contract Layer</h3>
+          <p>Audited contracts interact with DEXs and liquidity pools, with slippage limits, transaction deadlines, emergency pause and owner-controlled risk settings.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 240ms">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+          </div>
+          <h3>Risk Management Module</h3>
+          <p>Controls exposure, capital allocation, stop-loss limits, trade size, exchange concentration and daily loss limits. Blocks low-profit, low-liquidity or high-volatility trades.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 300ms">
+          <div class="card__icon card__icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 13.5h.01"/><path d="M3 10h18"/></svg>
+          </div>
+          <h3>Wallet &amp; Fund Management</h3>
+          <p>Multi-signature wallets, HSMs, threshold signatures or MPC. Private keys are never stored in plain text; fund movement is governed by approval rules and whitelists.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 360ms">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </div>
+          <h3>Security &amp; Access Control</h3>
+          <p>Role-based access, multi-factor authentication, encrypted API keys, IP whitelisting, vault storage, audit logs, intrusion monitoring and regular vulnerability testing.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 420ms">
+          <div class="card__icon card__icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l2.5-3 2.5 2 3.5-4.5L17 12"/><path d="M8 21h8"/></svg>
+          </div>
+          <h3>Monitoring Dashboard</h3>
+          <p>Live prices, detected opportunities, executed and failed trades, balances, P&amp;L, fees, system health, API latency and risk exposure — with alerts for anything abnormal.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 480ms">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          </div>
+          <h3>Reporting &amp; Audit Trail</h3>
+          <p>Full records of every opportunity, trade, wallet movement, API call and user action — supporting accountability, audit, tax reporting and compliance review.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARCHITECTURE ============ -->
+  <section class="section section--card" id="architecture">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="section__eyebrow"><span class="num">05</span> Technical Architecture</p>
+        <h2 class="section__title">Six modular layers, <em>built to scale</em></h2>
+        <p class="section__lede">A modular design that supports additional exchanges, trading pairs and blockchain networks over time.</p>
+      </div>
+      <div class="layers reveal">
+        <div class="layer">
+          <span class="layer__num" aria-hidden="true">i</span>
+          <div>
+            <h3>User Interface Layer</h3>
+            <p>Web-based dashboard for administrators, traders, risk managers and auditors.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer__num" aria-hidden="true">ii</span>
+          <div>
+            <h3>Risk &amp; Compliance Layer</h3>
+            <p>Trading rules, capital limits, compliance checks, profit thresholds, wallet controls and emergency shutdown.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer__num" aria-hidden="true">iii</span>
+          <div>
+            <h3>Execution Layer</h3>
+            <p>Order routing, transaction signing, smart-contract calls and failure handling through exchange APIs and contracts.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer__num" aria-hidden="true">iv</span>
+          <div>
+            <h3>Processing Layer</h3>
+            <p>Cleans, normalizes and compares price data; calculates spreads, fees, liquidity, slippage and expected net profit.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer__num" aria-hidden="true">v</span>
+          <div>
+            <h3>Data Layer</h3>
+            <p>Live data from centralized exchanges, DEXs, blockchain nodes, price oracles and liquidity pools.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer__num" aria-hidden="true">vi</span>
+          <div>
+            <h3>Security Layer</h3>
+            <p>Encryption, API-key storage, wallet security, access control, authentication, logging and monitoring — spanning every layer above.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERFORMANCE ============ -->
+  <section class="section" id="performance">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="section__eyebrow"><span class="num">06</span> Performance Requirements</p>
+        <h2 class="section__title">Designed for speed. <em>Honest about physics.</em></h2>
+      </div>
+      <div class="perf reveal">
+        <div class="perf__row">
+          <div class="perf__metric">Market data</div>
+          <div class="perf__target">Millisecond-level updates where supported by exchange feeds</div>
+        </div>
+        <div class="perf__row">
+          <div class="perf__metric">Signal generation</div>
+          <div class="perf__target">Less than one second after price movement detection</div>
+        </div>
+        <div class="perf__row">
+          <div class="perf__metric">Order routing</div>
+          <div class="perf__target">Sub-second routing where exchange APIs and network conditions allow</div>
+        </div>
+        <div class="perf__row">
+          <div class="perf__metric">On-chain execution</div>
+          <div class="perf__target">Dependent on block time, gas settings, validator processing and congestion</div>
+        </div>
+        <div class="perf__row">
+          <div class="perf__metric">Availability</div>
+          <div class="perf__target">Minimum target uptime of 99.5% at production stage</div>
+        </div>
+        <div class="perf__row">
+          <div class="perf__metric">Latency monitoring</div>
+          <div class="perf__target">Continuous measurement of API response, node response and execution delay</div>
+        </div>
+        <div class="perf__note">
+          Design target: <strong>millisecond detection and fastest possible execution</strong> — not guaranteed
+          millisecond settlement on all blockchains. CEX arbitrage is optimized for very low latency, while
+          on-chain settlement depends on the chosen network.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY ============ -->
+  <section class="section section--deep" id="security">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="section__eyebrow"><span class="num">07</span> Security Requirements</p>
+        <h2 class="section__title">Security is a <em>core requirement,</em> not a feature</h2>
+        <p class="section__lede">No staff member has unrestricted access to funds, keys and production systems.</p>
+      </div>
+      <ul class="checklist reveal">
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>API keys encrypted and stored in a secure vault</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Withdrawal permissions disabled for trading API keys where possible</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>IP whitelisting on all exchange accounts</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Multi-factor authentication for all administrators</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Independent smart-contract audits before mainnet deployment</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Private keys never exposed in application code or server logs</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Multi-signature approval for large fund movements</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Every transaction and user action logged</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Emergency shutdown function built into the system</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg></span>Regular penetration testing and code reviews</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ AUTOMATION & DECENTRALIZATION ============ -->
+  <section class="section" id="decentralization">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow"><span class="num">08</span> Automation &amp; Decentralization</p>
+        <h2 class="section__title">Automated by default. <em>Governed by people.</em></h2>
+      </div>
+      <div class="split">
+        <div class="panel reveal">
+          <p class="panel__kicker">Fully Automated Operations</p>
+          <h3>Ten automated functions</h3>
+          <p>Market scanning · opportunity detection · profitability calculation · trade execution · failed-trade handling · balance monitoring · rebalancing alerts · risk-limit enforcement · reporting · emergency-stop triggers.</p>
+          <p><strong>Human approval still required</strong> for major system settings, capital limits, wallet withdrawals and smart-contract upgrades.</p>
+        </div>
+        <div class="panel panel--gold reveal" style="--reveal-delay: 120ms">
+          <p class="panel__kicker">Decentralized by Design</p>
+          <h3>Progressive decentralization</h3>
+          <p>DEXs and liquidity pools · smart-contract execution · non-custodial wallet structure where possible · multi-signature governance · transparent on-chain records · optional decentralized oracles · minimal platform custody.</p>
+          <p>A <strong>hybrid model</strong> at the early stage combines CEX speed with decentralized smart-contract execution; decentralization increases as the system matures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="section section--card" id="roadmap">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="section__eyebrow"><span class="num">09</span> Implementation Roadmap</p>
+        <h2 class="section__title">Seven phases from <em>concept to scale</em></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>i.</div>
+          <div class="timeline__card">
+            <h3>Feasibility &amp; Requirements Review</h3>
+            <p>Confirm target exchanges, supported assets, legal restrictions, capital, latency expectations, blockchain networks and security requirements.</p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>ii.</div>
+          <div class="timeline__card">
+            <h3>Prototype Development</h3>
+            <p>Scan selected exchanges, detect arbitrage opportunities and simulate trades — without using real funds.</p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>iii.</div>
+          <div class="timeline__card">
+            <h3>Backtesting &amp; Paper Trading</h3>
+            <p>Test on historical data and live paper trading to assess profitability, execution speed, slippage and reliability.</p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>iv.</div>
+          <div class="timeline__card">
+            <h3>MVP Development</h3>
+            <p>Live data feeds, arbitrage detection, risk rules, dashboard, reporting and controlled automated execution with small capital.</p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>v.</div>
+          <div class="timeline__card">
+            <h3>Security Audit &amp; Stress Testing</h3>
+            <p>Platform, APIs, smart contracts and infrastructure tested for security, performance and failure recovery.</p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>vi.</div>
+          <div class="timeline__card">
+            <h3>Controlled Mainnet Launch</h3>
+            <p>Launch with limited capital, limited trading pairs and strict risk limits.</p>
+          </div>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__phase"><small>Phase</small>vii.</div>
+          <div class="timeline__card">
+            <h3>Scaling &amp; Optimization</h3>
+            <p>Expand to more exchanges, assets and blockchains with improved latency infrastructure and advanced strategies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECH STACK ============ -->
+  <section class="section" id="stack">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="section__eyebrow"><span class="num">10</span> Technology Stack</p>
+        <h2 class="section__title">Modern tools for a <em>latency-critical</em> system</h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card reveal">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Core Services</h3>
+          <p>Rust or Go for latency-sensitive trading components; Python or Node.js where flexibility matters. WebSocket, Kafka or Redis Streams for real-time messaging.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 80ms">
+          <div class="card__icon card__icon--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          </div>
+          <h3>Data &amp; Chain</h3>
+          <p>PostgreSQL for structured data, Redis for low-latency caching. Web3 libraries, private RPC nodes and Solidity smart contracts for EVM-compatible chains.</p>
+        </article>
+        <article class="card reveal" style="--reveal-delay: 160ms">
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          </div>
+          <h3>Frontend &amp; Infrastructure</h3>
+          <p>React or Next.js dashboard. Vault-based secrets, hardware wallets, Docker, Kubernetes and CI/CD with security scanning on cloud infrastructure.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="cta reveal">
+        <h2>See the system <em>in action</em></h2>
+        <p>
+          Explore a simulated monitoring dashboard — live price matrix across venues, detected
+          opportunities, executed trades, profit tracking and system health.
+        </p>
+        <a class="btn btn--primary" href="dashboard.html">
+          Open the Dashboard Demo
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+            </span>
+            <span class="brand__name">Arbitra<i>.</i></span>
+          </a>
+          <p class="footer__about">
+            A concept for a high-speed, secure, automated and decentralized crypto arbitrage
+            system — millisecond opportunity detection, sub-second decision-making and the
+            fastest possible execution, on carefully audited infrastructure.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#models">Arbitrage Models</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="dashboard.html">Dashboard Demo</a></li>
+            <li><a href="https://github.com/MaryGloria01/Arbitrage_Project" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__note">
+        <span>© 2026 Arbitra — Concept project. Not investment advice.</span>
+        <span>Designed for compliance: AML, exchange rules and internal governance built in.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
